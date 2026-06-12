@@ -1,0 +1,693 @@
+﻿/* Cursor tipo "manito" para todos los controles clickeables */
+button:not(:disabled),
+input[type="button"]:not(:disabled),
+input[type="submit"]:not(:disabled),
+input[type="reset"]:not(:disabled),
+[role="button"],
+[data-href],
+.btn,
+a.btn {
+  cursor: pointer;
+}
+
+button:disabled,
+input[type="button"]:disabled,
+input[type="submit"]:disabled,
+input[type="reset"]:disabled {
+  cursor: not-allowed;
+}
+
+#cursos, #servicios, #inicio, #testimonios, #diario-home {
+  scroll-margin-top: 100px; /* Ajusta el valor segÃºn la altura del header */
+}  
+/* <!-- Small modal scrollbar styles to improve UX --> */
+    /* Custom scrollbar only for modal scroll areas (aumentado 50% desde 20px -> 30px) */
+    #tarotModal .overflow-y-auto::-webkit-scrollbar {
+      width: 7px;
+    }
+    #tarotModal .overflow-y-auto::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    #tarotModal .overflow-y-auto::-webkit-scrollbar-thumb {
+      background: rgba(146, 12, 209, 0.35);
+      border-radius: 999px;
+      border: 2px solid rgba(0,0,0,0.35);
+    }
+    /* Firefox */
+    #tarotModal .overflow-y-auto {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(146, 12, 209, 0.35) transparent;
+    }
+/* Header: shrink on scroll + estado activo */
+.site-header { transition: all 240ms ease; }
+.site-header.shrink { background-color: rgba(17,24,39,0.98); box-shadow: 0 6px 18px -8px rgba(0,0,0,0.6); }
+.site-nav .nav-link.active { color: #fff; position: relative; }
+.site-nav .nav-link.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; margin: auto; width: 70%; height: 2px; border-radius: 999px; background: linear-gradient(90deg, rgba(146,12,209,0.7), rgba(173,114,191,0.4), rgba(146,12,209,0.7)); }
+.site-nav .nav-link { transition: color 150ms ease, background 150ms ease; }
+
+/* ==========================================================================
+   Bottom mobile nav: barra "pill" flotante + FAB de WhatsApp central
+   ========================================================================== */
+.menu-inferior {
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  /* deja espacio para que el FAB elevado no se recorte */
+  padding-top: 30px;
+}
+
+.menu-inferior-container {
+  --mobile-accent-rgb: 146, 12, 209;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.15rem;
+  width: max-content;
+  max-width: calc(100vw - 1rem);
+  margin: 0 0.5rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(var(--mobile-accent-rgb), 0.28);
+  background: linear-gradient(145deg, rgba(20, 12, 34, 0.48), rgba(10, 6, 20, 0.50));
+  -webkit-backdrop-filter: blur(28px) saturate(1.4) brightness(0.85);
+  backdrop-filter: blur(28px) saturate(1.4) brightness(0.85);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(146, 12, 209, 0.15);
+}
+
+.mobile-bottom-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-width: 50px;
+  min-height: 48px;
+  padding: 0.25rem 0.2rem;
+  color: #c09ad1;
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+/* Indicador activo tipo "pill" detrás del icono (estilo Material 3).
+   Se limita al icono para que la etiqueta nunca desborde la curva. */
+.mobile-bottom-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  transition: background 220ms ease, border-color 220ms ease,
+    box-shadow 220ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mobile-bottom-link i {
+  font-size: 1.1rem;
+  color: #b48ac9;
+  transition: color 180ms ease, text-shadow 180ms ease;
+}
+
+.mobile-bottom-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  color: #c09ad1;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+/* Estado activo */
+.mobile-bottom-link.active .mobile-bottom-icon-wrap {
+  background: linear-gradient(145deg, rgba(146, 12, 209, 0.42), rgba(78, 30, 110, 0.3));
+  border-color: rgba(246, 220, 255, 0.35);
+  box-shadow: 0 6px 16px rgba(var(--mobile-accent-rgb), 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.mobile-bottom-link.active i {
+  color: #f6dcff;
+  text-shadow: 0 0 8px rgba(246, 220, 255, 0.5);
+}
+
+.mobile-bottom-link.active .mobile-bottom-label {
+  color: #f8e8ff;
+  text-shadow: 0 0 5px rgba(248, 232, 255, 0.24);
+}
+
+/* Hover / press (dispositivos con puntero o al tocar) */
+.mobile-bottom-link:hover i,
+.mobile-bottom-link:hover .mobile-bottom-label {
+  color: #f0d7ff;
+}
+
+.mobile-bottom-link:active {
+  transform: scale(0.94);
+}
+
+/* ----- FAB central (logo AstraLumina) ----- */
+.mobile-fab-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  margin: 0 0.1rem;
+  padding: 4px;
+  border-radius: 9999px;
+  /* Vidrio ahumado: tinte oscuro translúcido + desenfoque del fondo */
+  background: rgba(28, 20, 42, 0.45);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+  border: none;
+  transform: translateY(-22px);
+  box-shadow:
+    0 8px 24px rgba(17, 12, 28, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms ease;
+}
+
+.mobile-fab-whatsapp img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 9999px;
+  display: block;
+}
+
+.mobile-fab-whatsapp:hover {
+  transform: translateY(-25px) scale(1.05);
+  box-shadow:
+    0 14px 30px rgba(146, 12, 209, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+.mobile-fab-whatsapp:active {
+  transform: translateY(-20px) scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-bottom-link,
+  .mobile-bottom-icon-wrap,
+  .mobile-bottom-link i,
+  .mobile-bottom-label,
+  .mobile-fab-whatsapp {
+    transition: none;
+  }
+}
+
+/* =========================
+   Orbes sociales (sección "Seguinos") — liquid glass + color de marca
+   ========================= */
+.social-orb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Glass base, misma fórmula que .btn-glass-violet */
+  background: linear-gradient(180deg, rgba(123,40,165,0.30) 0%, rgba(78,30,110,0.22) 100%);
+  border: 1px solid rgba(173,114,191,0.30);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(246,242,255,0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background .3s ease, border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+
+.social-orb__icon {
+  color: #CCB6D4;
+  transition: color .3s ease, transform .3s ease;
+}
+
+/* Lift + glow genérico al hover (más sutil que .mobile-fab-whatsapp).
+   Incluye .animate-on-scroll para ganar a .animate-on-scroll.visible { transform } */
+.social-orb.animate-on-scroll:hover,
+.social-orb:hover {
+  transform: translateY(-6px) scale(1.04);
+}
+.social-orb:hover .social-orb__icon {
+  color: #fff;
+}
+
+/* Color de marca por plataforma */
+.social-orb--ig:hover {
+  background: linear-gradient(135deg, #feda75 0%, #fa7e1e 25%, #d62976 55%, #962fbf 80%, #4f5bd5 100%);
+  border-color: rgba(214,41,118,0.55);
+  box-shadow: 0 14px 30px rgba(214,41,118,0.40), inset 0 1px 1px rgba(255,255,255,0.30);
+}
+.social-orb--wa:hover {
+  background: linear-gradient(180deg, #25D366 0%, #1da851 100%);
+  border-color: rgba(37,211,102,0.55);
+  box-shadow: 0 14px 30px rgba(37,211,102,0.40), inset 0 1px 1px rgba(255,255,255,0.30);
+}
+.social-orb--ia:hover {
+  background: linear-gradient(180deg, rgba(146,12,209,0.85) 0%, rgba(99,18,143,0.85) 100%);
+  border-color: rgba(146,12,209,0.55);
+  box-shadow: 0 14px 30px rgba(146,12,209,0.45), inset 0 1px 1px rgba(255,255,255,0.30);
+}
+
+/* Pulso sutil en reposo (WhatsApp + asistente), pausado al hover */
+@keyframes social-orb-pulse {
+  0%, 100% { box-shadow: 0 8px 24px rgba(0,0,0,0.45), 0 0 0 0 rgba(146,12,209,0.0), inset 0 1px 0 rgba(246,242,255,0.08); }
+  50%      { box-shadow: 0 8px 24px rgba(0,0,0,0.45), 0 0 18px 4px rgba(146,12,209,0.22), inset 0 1px 0 rgba(246,242,255,0.08); }
+}
+.social-orb--wa { animation: social-orb-pulse 2.6s ease-in-out infinite; }
+.social-orb--ia { animation: social-orb-pulse 2.6s ease-in-out infinite .6s; }
+.social-orb--wa:hover,
+.social-orb--ia:hover { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .social-orb { transition: none; }
+  .social-orb:hover { transform: none; }
+  .social-orb--wa,
+  .social-orb--ia { animation: none !important; }
+}
+
+  /* Efectos visuales avanzados UX/UI */
+    
+    /* Animaciones de entrada */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes fadeInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes fadeInRight {
+        from {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+@keyframes pulse-glow {
+    0%, 100% {
+    box-shadow: 0 0 10px rgba(146, 12, 209, 0.10);
+    }
+    50% {
+    box-shadow: 0 0 15px rgba(146, 12, 209, 0.14), 0 0 20px rgba(146, 12, 209, 0.06);
+    }
+}
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+    
+    @keyframes sparkle {
+        0%, 100% { opacity: 0; transform: scale(0); }
+        50% { opacity: 1; transform: scale(1); }
+    }
+    
+    /* Clases para efectos */
+    .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s ease-out;
+    }
+    
+    .animate-on-scroll.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .glassmorphism-enhanced {
+        backdrop-filter: blur(20px) saturate(180%);
+        background: rgba(31, 41, 55, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .card-hover-effect {
+        transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .card-hover-effect:hover {
+        transform: translateY(-2px) scale(1.006);
+        box-shadow: 0 10px 24px -8px rgba(var(--theme-magenta-rgb), 0.14);
+    }
+    
+    .glow-effect {
+        position: relative;
+        overflow: hidden;
+    }
+    
+.glow-effect::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(146, 12, 209, 0.02), transparent);
+    transform: rotate(45deg);
+    transition: all 0.8s;
+    opacity: 0;
+    /* Capa decorativa: sin esto intercepta los clicks de inputs y botones dentro de la card */
+    pointer-events: none;
+}
+    
+    .glow-effect:hover::before {
+        opacity: 1;
+        animation: shimmer 3s ease-in-out;
+    }
+    
+    @keyframes shimmer {
+        0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+        100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+    
+    /* Efectos de texto brillante */
+.text-glow {
+    text-shadow: 0 0 6px rgba(146, 12, 209, 0.18),
+            0 0 10px rgba(146, 12, 209, 0.10),
+            0 0 12px rgba(146, 12, 209, 0.06);
+}
+    
+.logo-container {
+    animation: pulse-glow 6s ease-in-out infinite;
+}
+
+
+/* Paleta del tema â€” variables para fÃ¡cil ajuste */
+:root{
+    --theme-magenta-rgb: 146,12,209; /* violeta de marca #920CD1 */
+    --theme-violet-rgb: 173,114,191; /* lila medio #AD72BF */
+}
+
+.course-cohort-banner {
+    background: linear-gradient(
+        90deg,
+        rgba(var(--theme-magenta-rgb), 0.2),
+        rgba(var(--theme-violet-rgb), 0.14)
+    );
+    border: 1px solid rgba(146, 12, 209, 0.38);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 12px 30px -22px rgba(var(--theme-magenta-rgb), 0.7);
+}
+
+.course-cohort-icon {
+    color: #f9a8d4;
+    text-shadow: 0 0 12px rgba(var(--theme-magenta-rgb), 0.35);
+}
+
+.course-cohort-title {
+    color: #ffffff;
+}
+
+.course-cohort-note {
+    color: #fce7f3;
+}
+
+/* Tipografía display para headings */
+h1.neon-title {
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+}
+.font-display {
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: 0.04em;
+}
+
+/* NeÃ³n pulsante para el tÃ­tulo (usa la paleta del tema)
+    Para evitar 'temblor' mantenemos los valores de blur constantes
+    y solo animamos la opacidad de los colores (menos repaints) */
+.neon-title{
+    color: #fff;
+    /* glow fijo (valores mÃ¡s amplios para buena visibilidad) */
+    text-shadow: 0 0 26px rgba(var(--theme-magenta-rgb),0.6), 0 0 39px rgba(var(--theme-violet-rgb),0.25);
+    transition: text-shadow 1s ease;
+    animation: neon-pulse 5s ease-in-out infinite;
+    will-change: text-shadow;
+}
+@keyframes neon-pulse{
+    /* mismos blur, solo cambiamos el alpha para suavizar y evitar jitter */
+    0%,100%{ text-shadow: 0 0 26px rgba(var(--theme-magenta-rgb),0.30), 0 0 39px rgba(var(--theme-violet-rgb),0.12); }
+    50%{ text-shadow: 0 0 26px rgba(var(--theme-magenta-rgb),0.70), 0 0 39px rgba(var(--theme-violet-rgb),0.28); }
+}
+@media (prefers-reduced-motion: reduce){ .neon-title{ animation:none } }
+
+/* Overlay de estrellas eficiente usando pseudo-elementos (mÃ­nimos repaints) */
+.stars-overlay { z-index: 5; position: absolute; inset: 0; pointer-events: none; }
+
+/* Usamos dos pseudo-elementos con box-shadow para mÃºltiples puntos (estrellas)
+    AÃ±adimos mÃ¡s posiciones (incluyendo zonas bajas) y mayor movimiento */
+.stars-overlay::before,
+.stars-overlay::after{
+    content: '';
+    position: absolute;
+    inset: 0; /* cubrir todo el contenedor */
+    background-repeat: no-repeat;
+    pointer-events: none;
+    opacity: 0.9;
+    will-change: opacity, transform;
+    transform-origin: center;
+    filter: drop-shadow(0 0 5px rgba(var(--theme-magenta-rgb), 0.35));
+}
+
+/* Primera capa: muchas estrellas pequeÃ±as (mÃ¡s cantidad, menor tamaÃ±o) */
+.stars-overlay::before{
+    background:
+    radial-gradient(circle at 3% 6%,  rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 22% 30%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 34% 8%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 45% 40%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 55% 25%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 68% 12%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 78% 34%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 88% 6%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 96% 26%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 15% 48%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 28% 52%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 42% 16%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 58% 44%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 72% 28%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 85% 42%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 18% 62%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 38% 76%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 62% 54%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 74% 68%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 6% 82%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 24% 14%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 48% 2%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 64% 86%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 86% 74%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 94% 58%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 16% 36%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 36% 56%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 52% 72%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 76% 46%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 92% 12%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 8% 94%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px);
+    transform: translateZ(0);
+    animation: stars-move 6s linear infinite;
+}
+
+/* Segunda capa: estrellas del centro con recorrido mÃ¡s largo */
+.stars-overlay::after{
+    background:
+    radial-gradient(circle at 45% 40%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 55% 25%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 42% 16%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 58% 44%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 48% 52%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 52% 38%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 46% 28%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px),
+    radial-gradient(circle at 54% 36%, rgba(255,255,255,1) 0.3px, rgba(255,255,255,0.4) 0.6px, transparent 0.9px);
+    transform: translateZ(0);
+    animation: stars-move-center 10s linear infinite;
+}
+
+@keyframes stars-move{
+    0%{ transform: scale(0.8) translateZ(0); opacity: 0; }
+    10%{ opacity: 1; }
+    90%{ opacity: 1; }
+    100%{ transform: scale(1.2) translateZ(0); opacity: 0; }
+}
+
+@keyframes stars-move-center{
+    0%{ transform: scale(0.5) translateZ(0); opacity: 0; }
+    5%{ opacity: 1; }
+    95%{ opacity: 1; }
+    100%{ transform: scale(1.2) translateZ(0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stars-overlay::before,
+    .stars-overlay::after { animation: none; opacity: 0.9; transform: none; }
+}
+    
+    /* Mejoras en transiciones optimizadas */
+    .card-hover-effect {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+}
+    
+    /* Efecto parallax optimizado */
+    .parallax-element {
+        will-change: transform;
+    }
+
+    /* Desactivar animaciones para usuarios con preferencia reducida */
+    @media (prefers-reduced-motion: reduce) {
+        .parallax-bg,
+        .animate-pulse-soft,
+        .animate-bounce-soft {
+            animation: none !important;
+            transform: none !important;
+        }
+        /* Reveal on scroll: mostrar el contenido directamente, sin desplazamiento */
+        .animate-on-scroll {
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
+        }
+        /* Pulso constante del logo y shimmer/lift de cards */
+        .logo-container { animation: none; }
+        .card-hover-effect { transition: none; will-change: auto; }
+        .card-hover-effect:hover { transform: none; }
+        .glow-effect:hover::before { animation: none; opacity: 0; }
+    }
+
+/* Usar utilidades Tailwind para gradientes (no usar CSS personalizado aquÃ­) */
+
+/* =========================
+   Modal scrollbar styles
+   (aplicado a todos los modales de cursos)
+   ========================= */
+#tarotModal .overflow-y-auto::-webkit-scrollbar,
+#borraModal .overflow-y-auto::-webkit-scrollbar,
+#herbolariaModal .overflow-y-auto::-webkit-scrollbar,
+#limpiezaModal .overflow-y-auto::-webkit-scrollbar {
+    width: 7px;
+}
+#tarotModal .overflow-y-auto::-webkit-scrollbar-track,
+#borraModal .overflow-y-auto::-webkit-scrollbar-track,
+#herbolariaModal .overflow-y-auto::-webkit-scrollbar-track,
+#limpiezaModal .overflow-y-auto::-webkit-scrollbar-track {
+    background: transparent;
+}
+#tarotModal .overflow-y-auto::-webkit-scrollbar-thumb,
+#borraModal .overflow-y-auto::-webkit-scrollbar-thumb,
+#herbolariaModal .overflow-y-auto::-webkit-scrollbar-thumb,
+#limpiezaModal .overflow-y-auto::-webkit-scrollbar-thumb {
+    background: rgba(146, 12, 209, 0.35);
+    border-radius: 999px;
+    border: 2px solid rgba(0,0,0,0.35);
+}
+/* Firefox */
+#tarotModal .overflow-y-auto,
+#borraModal .overflow-y-auto,
+#herbolariaModal .overflow-y-auto,
+#limpiezaModal .overflow-y-auto {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(146, 12, 209, 0.35) transparent;
+}
+
+/* Modal entrance/exit animations (fade + scale) */
+@keyframes modalShow {
+    from { opacity: 0; transform: translateY(10px) scale(0.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes modalHide {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to   { opacity: 0; transform: translateY(10px) scale(0.985); }
+}
+
+.modal-dialog {
+    will-change: transform, opacity;
+    transform-origin: center;
+}
+.modal-show {
+    /* apariciÃ³n mÃ¡s lenta: duraciÃ³n aumentada a 720ms, misma curva */
+    animation: modalShow 720ms cubic-bezier(.4,0,.2,1) forwards;
+}
+.modal-hide {
+    animation: modalHide 360ms cubic-bezier(.4,0,.2,1) forwards;
+}
+
+/* Overlay fade: control opacity of the site-modal container for smooth background fade */
+.site-modal {
+    opacity: 0;
+    transition: opacity 360ms cubic-bezier(.16,.84,.24,1);
+}
+.site-modal.overlay-show {
+    opacity: 1;
+}
+
+/* ============================================================
+   Botones y tags de marca (centralizados desde HTML inline)
+   Paleta: violeta #920CD1 / lila #AD72BF / lavanda #CCB6D4
+   ============================================================ */
+.btn-ghost-violet { border: 1px solid rgba(173,114,191,0.40); transition: background-color .25s ease, border-color .25s ease; }
+.btn-ghost-violet:hover { background-image: linear-gradient(180deg, rgba(123,40,165,0.20) 0%, rgba(78,30,110,0.15) 100%); border-color: rgba(173,114,191,0.55); }
+
+.btn-glass-violet { background: linear-gradient(180deg, rgba(123,40,165,0.40) 0%, rgba(78,30,110,0.30) 100%); border: 1px solid rgba(173,114,191,0.30); box-shadow: 0 8px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(246,242,255,0.08); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .25s ease, box-shadow .25s ease, border-color .25s ease, transform .25s ease; }
+.btn-glass-violet:hover { background: linear-gradient(180deg, rgba(130,45,175,0.42) 0%, rgba(82,28,116,0.32) 100%); border-color: rgba(173,114,191,0.40); box-shadow: 0 9px 26px rgba(0,0,0,0.45), inset 0 1px 0 rgba(246,242,255,0.10); transform: translateY(-1px); }
+
+/* Tags / badges — solo color; el layout (inline-flex, px, py, rounded-full, text-xs, border) queda en el HTML */
+.tag-violet { background: rgba(146,12,209,0.12); color: #CCB6D4; border-color: rgba(146,12,209,0.30); }
+.tag-indigo { background: rgba(99,102,241,0.10); color: #C7D2FE; border-color: rgba(99,102,241,0.25); }
+.tag-green  { background: rgba(16,185,129,0.10); color: #A7F3D0; border-color: rgba(16,185,129,0.25); }
+
+/* ============================================================
+   FAQ (index.html #faq) — acordeón con <details>/<summary>
+   ============================================================ */
+.faq-item summary { list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item .faq-chevron { transition: transform .25s ease; }
+.faq-item[open] .faq-chevron { transform: rotate(180deg); }
+.faq-item[open] summary { color: #EDE5F0; }
+
+/* ============================================================
+   Widget flotante del chatbot (index.html, solo desktop)
+   ============================================================ */
+.chat-widget-panel {
+  position: fixed;
+  right: 1rem;
+  bottom: 5.5rem;
+  z-index: 60;
+  width: min(380px, calc(100vw - 2rem));
+  height: min(600px, calc(100vh - 7rem));
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(173,114,191,0.35);
+  box-shadow: 0 18px 48px rgba(0,0,0,0.55);
+  background: #1d1233;
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.chat-widget-panel.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.chat-widget-panel iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
